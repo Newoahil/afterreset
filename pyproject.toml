@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afterreset"
+dynamic = ["version"]
+description = "Find surviving copies of lost work in Git, editor history and coding agent logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Newoahil"}]
+dependencies = []
+keywords = ["git", "recovery", "local-history", "coding-agents"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Repository = "https://github.com/Newoahil/afterreset"
+Issues = "https://github.com/Newoahil/afterreset/issues"
+
+[project.scripts]
+afterreset = "afterreset.cli:main"
+
+[tool.setuptools]
+packages = ["afterreset"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "afterreset.__version__"}
+
+[tool.setuptools.package-data]
+afterreset = ["report.html"]
